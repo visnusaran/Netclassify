@@ -1,0 +1,6 @@
+{
+  "name": "NetClassify",
+  "description": "Network traffic classification and packet analysis web application supporting TCP, UDP, HTTP, TLS, DNS, and ICMP inspection, PCAP parsing, live capture streaming, and display filtering.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
