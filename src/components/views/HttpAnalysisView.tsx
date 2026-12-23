@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { Fragment, useState } from 'react';
 import {
   Bar,
   BarChart,
@@ -157,9 +157,8 @@ export function HttpAnalysisView({
               {(data?.transactions ?? []).map((tx) => {
                 const isOpen = expandedTx === tx.id;
                 return (
-                  <>
+                  <Fragment key={tx.id}>
                     <tr
-                      key={tx.id}
                       onClick={() => setExpandedTx(isOpen ? null : tx.id)}
                       className="h-[28px] bg-[#FDF3E8]/60 hover:bg-[#FBE7D0] dark:bg-[#2E251B]/55 dark:hover:bg-[#3A2E21] cursor-pointer"
                     >
@@ -183,7 +182,7 @@ export function HttpAnalysisView({
                       <td className="px-2 text-right tabular-nums">{tx.length}</td>
                     </tr>
                     {isOpen && (
-                      <tr key={`${tx.id}-detail`} className="bg-[#F4F5F6]/80 dark:bg-[#1A1D21]">
+                      <tr className="bg-[#F4F5F6]/80 dark:bg-[#1A1D21]">
                         <td colSpan={8} className="px-6 py-2 text-[11.5px] space-y-1.5">
                           <div className="flex flex-wrap items-center justify-between gap-2">
                             <span className="font-sans font-semibold text-[#202124] dark:text-[#E6E8EB]">
@@ -212,7 +211,7 @@ export function HttpAnalysisView({
                         </td>
                       </tr>
                     )}
-                  </>
+                  </Fragment>
                 );
               })}
             </tbody>
